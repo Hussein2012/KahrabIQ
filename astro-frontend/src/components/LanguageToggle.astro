@@ -1,0 +1,44 @@
+---
+interface Props {
+  lang: 'ar' | 'en';
+}
+
+const { lang } = Astro.props;
+const otherLang = lang === 'ar' ? 'en' : 'ar';
+const otherLabel = lang === 'ar' ? 'English' : 'العربية';
+---
+
+<a href={`/${otherLang}/`} class="lang-toggle" data-lang={otherLang}>
+  {otherLabel}
+</a>
+
+<script>
+  document.querySelectorAll('.lang-toggle').forEach((el) => {
+    el.addEventListener('click', () => {
+      const lang = (el as HTMLElement).dataset.lang;
+      if (lang) localStorage.setItem('kahrab-lang', lang);
+    });
+  });
+</script>
+
+<style>
+  .lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--kahrab-amber);
+    border-radius: 2px;
+    color: var(--kahrab-amber);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    letter-spacing: 0.03em;
+  }
+
+  .lang-toggle:hover {
+    background: var(--kahrab-amber);
+    color: #fff;
+  }
+</style>

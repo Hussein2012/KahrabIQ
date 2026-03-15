@@ -1,0 +1,105 @@
+---
+import type { SiteConfig } from '../lib/sanity';
+import LanguageToggle from './LanguageToggle.astro';
+
+interface Props {
+  config: SiteConfig;
+  lang: 'ar' | 'en';
+}
+
+const { config, lang } = Astro.props;
+const tagline = lang === 'ar' ? config?.taglineAr : config?.taglineEn;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href={`/${lang}/`} class="header-logo">
+      <span class="header-brand">{lang === 'ar' ? (config?.siteNameAr || 'كهرب العراق') : (config?.siteNameEn || 'Kahrab IQ')}</span>
+    </a>
+
+    {tagline && <p class="header-tagline">{tagline}</p>}
+
+    <nav class="header-nav">
+      <LanguageToggle lang={lang} />
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--kahrab-dark);
+    border-bottom: 1px solid rgba(200, 150, 12, 0.2);
+    height: 56px;
+    display: flex;
+    align-items: center;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 1rem;
+  }
+
+  .header-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .header-brand {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--kahrab-gold);
+    letter-spacing: 0.02em;
+  }
+
+  :global(.lang-ar) .header-brand {
+    font-family: var(--font-heading-ar);
+    font-size: 1.25rem;
+  }
+
+  :global(.lang-en) .header-brand {
+    font-family: var(--font-heading-en);
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+  }
+
+  .header-tagline {
+    flex: 1;
+    text-align: center;
+    color: var(--kahrab-sand);
+    font-size: 0.8rem;
+    opacity: 0.5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :global(.lang-ar) .header-tagline {
+    font-family: var(--font-body-ar);
+  }
+
+  :global(.lang-en) .header-tagline {
+    font-family: var(--font-body-en);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  .header-nav {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 600px) {
+    .header-tagline {
+      display: none;
+    }
+  }
+</style>

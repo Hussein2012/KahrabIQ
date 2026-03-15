@@ -1,0 +1,257 @@
+---
+import type { SiteConfig } from '../lib/sanity';
+
+interface Props {
+  config: SiteConfig;
+  lang: 'ar' | 'en';
+}
+
+const { config, lang } = Astro.props;
+const siteName = lang === 'ar' ? config?.siteNameAr : config?.siteNameEn;
+const address = lang === 'ar' ? config?.addressAr : config?.addressEn;
+
+const hasSocial = config?.instagram || config?.facebook;
+const hasHours = config?.openingHours && config.openingHours.length > 0;
+
+const labels = {
+  ar: {
+    hours: 'ساعات العمل',
+    followUs: 'تابعنا',
+    location: 'موقعنا على الخريطة',
+  },
+  en: {
+    hours: 'Working Hours',
+    followUs: 'Follow Us',
+    location: 'Find Us on Map',
+  },
+};
+
+const t = labels[lang];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="footer-logo-text">{siteName || 'كهرب العراق'}</span>
+        {address && <p class="footer-address">{address}</p>}
+        {config?.phone && (
+          <a href={`tel:${config.phone}`} class="footer-phone">{config.phone}</a>
+        )}
+      </div>
+
+      {hasHours && (
+        <div class="footer-hours">
+          <h4>{t.hours}</h4>
+          <ul>
+            {config.openingHours!.map((h) => (
+              <li>
+                <span class="day">{lang === 'ar' ? h.dayAr : h.dayEn}</span>
+                <span class="hours">{h.hours}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div class="footer-links">
+        {hasSocial && (
+          <div class="footer-social">
+            <h4>{t.followUs}</h4>
+            <div class="social-links">
+              {config?.instagram && (
+                <a href={config.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+              )}
+              {config?.facebook && (
+                <a href={config.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+              )}
+            </div>
+          </div>
+        )}
+
+        {config?.googleMapsLink && (
+          <a href={config.googleMapsLink} target="_blank" rel="noopener noreferrer" class="map-link">
+            {t.location} &#x2192;
+          </a>
+        )}
+      </div>
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        &copy; {new Date().getFullYear()} {siteName || 'Kahrab IQ - كهرب العراق'}
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--kahrab-dark);
+    color: var(--kahrab-sand);
+    padding: 3.5rem 0 2rem;
+    margin-top: 0;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  /* Brand */
+  .footer-logo-text {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--kahrab-gold);
+    margin-bottom: 1rem;
+  }
+
+  :global(.lang-ar) .footer-logo-text {
+    font-family: var(--font-heading-ar);
+    font-size: 1.4rem;
+  }
+
+  :global(.lang-en) .footer-logo-text {
+    font-family: var(--font-heading-en);
+    letter-spacing: 0.06em;
+  }
+
+  .footer-address {
+    font-size: 0.85rem;
+    opacity: 0.5;
+    line-height: 1.7;
+    margin-bottom: 0.6rem;
+    white-space: pre-line;
+  }
+
+  .footer-phone {
+    color: var(--kahrab-amber);
+    font-size: 0.95rem;
+    direction: ltr;
+    unicode-bidi: embed;
+    display: inline-block;
+  }
+
+  .footer-phone:hover {
+    color: var(--kahrab-gold);
+  }
+
+  /* Hours */
+  .footer-hours h4 {
+    color: var(--kahrab-amber);
+    margin-bottom: 0.75rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+
+  .footer-hours ul {
+    list-style: none;
+  }
+
+  .footer-hours li {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 0.4rem 0;
+    font-size: 0.85rem;
+    opacity: 0.55;
+    border-bottom: 1px solid rgba(200, 150, 12, 0.1);
+  }
+
+  .footer-hours li:last-child {
+    border-bottom: none;
+  }
+
+  /* Links / Social */
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .footer-social h4 {
+    color: var(--kahrab-amber);
+    margin-bottom: 0.75rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .social-links a {
+    color: var(--kahrab-sand);
+    font-size: 0.85rem;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid rgba(200, 150, 12, 0.25);
+    border-radius: 3px;
+    transition: all 0.25s ease;
+  }
+
+  .social-links a:hover {
+    background: var(--kahrab-amber);
+    color: #fff;
+    border-color: var(--kahrab-amber);
+  }
+
+  .map-link {
+    color: var(--kahrab-amber);
+    font-size: 0.85rem;
+    opacity: 0.65;
+    transition: opacity 0.25s ease;
+  }
+
+  .map-link:hover {
+    opacity: 1;
+  }
+
+  /* Divider */
+  .footer-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(200, 150, 12, 0.25), transparent);
+    margin: 2.5rem 0 1.5rem;
+  }
+
+  /* Bottom */
+  .footer-bottom {
+    text-align: center;
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    opacity: 0.3;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .footer-top {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .footer-hours li {
+      justify-content: center;
+    }
+
+    .social-links {
+      justify-content: center;
+    }
+
+    .map-link {
+      text-align: center;
+      display: block;
+    }
+  }
+</style>

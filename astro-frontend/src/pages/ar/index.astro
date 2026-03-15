@@ -1,0 +1,97 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Hero from '../../components/Hero.astro';
+import CategoryCard from '../../components/CategoryCard.astro';
+import Footer from '../../components/Footer.astro';
+import { getCategories, getSiteConfig } from '../../lib/sanity';
+
+const lang = 'ar';
+
+let categories: any[] = [];
+let config: any = {};
+
+try {
+  [categories, config] = await Promise.all([getCategories(), getSiteConfig()]);
+} catch (e) {
+  config = {
+    siteNameAr: 'كهرب العراق',
+    siteNameEn: 'Kahrab IQ',
+    taglineAr: 'مسابح وسبح عراقية أصيلة',
+    taglineEn: 'Authentic Iraqi Prayer Beads',
+  };
+}
+---
+<Layout title={config?.siteNameAr || 'كهرب العراق'} lang={lang}>
+  <Header config={config} lang={lang} />
+  <Hero config={config} lang={lang} />
+
+  <main class="products-container container">
+    {categories.length > 0 ? (
+      <div class="categories-grid">
+        {categories.map((cat: any, i: number) => (
+          <CategoryCard
+            name={cat.nameAr}
+            itemCount={cat.itemCount}
+            slug={cat.slug?.current}
+            lang={lang}
+            index={i}
+          />
+        ))}
+      </div>
+    ) : (
+      <div class="empty-state">
+        <p class="empty-icon">&#x2726;</p>
+        <p>المنتجات قيد الإعداد</p>
+        <p class="empty-sub">Products are being prepared</p>
+      </div>
+    )}
+  </main>
+
+  <Footer config={config} lang={lang} />
+</Layout>
+
+<style>
+  .products-container {
+    min-height: 40vh;
+    padding-top: 2.5rem;
+    padding-bottom: 4rem;
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+
+  @media (max-width: 640px) {
+    .categories-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 6rem 2rem;
+    color: var(--kahrab-amber);
+    opacity: 0.6;
+  }
+
+  .empty-icon {
+    font-size: 3rem;
+    color: var(--kahrab-amber);
+    margin-bottom: 1rem;
+  }
+
+  .empty-state p {
+    font-size: 1.2rem;
+    font-family: var(--font-heading-ar);
+  }
+
+  .empty-sub {
+    font-family: var(--font-heading-en);
+    font-size: 0.9rem !important;
+    margin-top: 0.5rem;
+    opacity: 0.5;
+  }
+</style>

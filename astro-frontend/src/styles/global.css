@@ -1,0 +1,141 @@
+/* ===== CSS VARIABLES ===== */
+:root {
+  --kahrab-amber: #C8960C;
+  --kahrab-amber-dark: #8B6914;
+  --kahrab-gold: #D4A020;
+  --kahrab-walnut: #3D2B1F;
+  --kahrab-dark: #1A1510;
+  --kahrab-cream: #F5E6C8;
+  --kahrab-sand: #C4A882;
+  --kahrab-ivory: #FFFAF3;
+
+  --font-heading-en: 'Playfair Display', serif;
+  --font-heading-ar: 'Amiri', serif;
+  --font-body-en: 'Inter', sans-serif;
+  --font-body-ar: 'Tajawal', sans-serif;
+}
+
+/* ===== RESET ===== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--kahrab-ivory);
+  color: var(--kahrab-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ===== LANGUAGE-SPECIFIC FONTS ===== */
+.lang-ar {
+  font-family: var(--font-body-ar);
+  direction: rtl;
+}
+
+.lang-ar h1,
+.lang-ar h2,
+.lang-ar h3 {
+  font-family: var(--font-heading-ar);
+}
+
+.lang-en {
+  font-family: var(--font-body-en);
+  direction: ltr;
+}
+
+.lang-en h1,
+.lang-en h2,
+.lang-en h3 {
+  font-family: var(--font-heading-en);
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.5rem); font-weight: 600; }
+h3 { font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 600; }
+
+a {
+  color: var(--kahrab-walnut);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--kahrab-amber);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ===== UTILITY ===== */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--kahrab-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--kahrab-amber);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--kahrab-walnut);
+}
+
+/* ===== SCROLL REVEAL ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+}
+
+.reveal.visible {
+  animation: fadeInUp 0.6s ease forwards;
+}

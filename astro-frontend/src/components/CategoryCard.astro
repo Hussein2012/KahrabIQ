@@ -1,0 +1,126 @@
+---
+interface Props {
+  name: string;
+  itemCount: number;
+  slug: string;
+  lang: 'ar' | 'en';
+  index: number;
+}
+
+const { name, itemCount, slug, lang, index } = Astro.props;
+const itemLabel = lang === 'ar' ? 'منتج' : 'products';
+---
+
+<a
+  href={`/${lang}/category/${slug}`}
+  class="category-card"
+  style={`animation-delay: ${index * 0.06}s`}
+>
+  <div class="card-icon">&#x2726;</div>
+  <div class="card-content">
+    <span class="card-name">{name}</span>
+    <span class="card-count">{itemCount} {itemLabel}</span>
+  </div>
+  <div class="card-arrow">
+    {lang === 'ar' ? '\u2190' : '\u2192'}
+  </div>
+</a>
+
+<style>
+  .category-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: #fff;
+    border: 1px solid rgba(61, 43, 31, 0.1);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .category-card:hover {
+    border-color: var(--kahrab-amber);
+    box-shadow: 0 4px 20px rgba(200, 150, 12, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .card-icon {
+    font-size: 1.5rem;
+    color: var(--kahrab-amber);
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(200, 150, 12, 0.08);
+    border-radius: 8px;
+  }
+
+  .card-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .card-name {
+    color: var(--kahrab-walnut);
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  :global(.lang-ar) .card-name {
+    font-family: var(--font-heading-ar);
+    font-size: 1.25rem;
+  }
+
+  :global(.lang-en) .card-name {
+    font-family: var(--font-heading-en);
+    font-size: 1.1rem;
+  }
+
+  .card-count {
+    color: var(--kahrab-sand);
+    font-size: 0.8rem;
+  }
+
+  :global(.lang-ar) .card-count {
+    font-family: var(--font-body-ar);
+  }
+
+  :global(.lang-en) .card-count {
+    font-family: var(--font-body-en);
+    font-size: 0.75rem;
+  }
+
+  .card-arrow {
+    color: var(--kahrab-amber);
+    font-size: 1.2rem;
+    opacity: 0.4;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .category-card:hover .card-arrow {
+    opacity: 1;
+    transform: translateX(4px);
+  }
+
+  :global([dir="rtl"]) .category-card:hover .card-arrow {
+    transform: translateX(-4px);
+  }
+</style>

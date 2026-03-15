@@ -1,0 +1,50 @@
+---
+interface Props {
+  config: any;
+  lang: 'ar' | 'en';
+}
+
+const { lang } = Astro.props;
+const label = lang === 'ar' ? 'منتجاتنا' : 'Our Products';
+---
+
+<section class="hero">
+  <span class="hero-label">{label}</span>
+  <div class="hero-line"></div>
+</section>
+
+<style>
+  .hero {
+    background: var(--kahrab-walnut);
+    text-align: center;
+    padding: 2rem 1.5rem;
+    position: relative;
+  }
+
+  .hero-label {
+    color: rgba(255, 250, 243, 0.9);
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+
+  :global(.lang-ar) .hero-label {
+    font-family: var(--font-heading-ar);
+    font-size: 1.6rem;
+  }
+
+  :global(.lang-en) .hero-label {
+    font-family: var(--font-heading-en);
+    font-size: 1.4rem;
+  }
+
+  .hero-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--kahrab-amber), transparent);
+    opacity: 0.5;
+  }
+</style>
